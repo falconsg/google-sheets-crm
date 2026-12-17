@@ -1,0 +1,8 @@
+# Local development secrets for `wrangler dev`.
+# Copy to .dev.vars (git-ignored) and fill in real values. In production set
+# each one with `npx wrangler secret put <NAME>` instead. These are FAKE values.
+
+GOOGLE_CLIENT_ID="000000000000-fakeclientid.apps.googleusercontent.com"
+GOOGLE_CLIENT_SECRET="GOCSPX-fake-client-secret"
+# The whole service account key file, as one line of JSON.
+GOOGLE_SERVICE_ACCOUNT_JSON='{"type":"service_account","project_id":"demo-project","private_key_id":"fake","private_key":"-----BEGIN PRIVATE KEY-----\nFAKE\n-----END PRIVATE KEY-----\n","client_email":"crm-bot@demo-project.iam.gserviceaccount.com","token_uri":"https://oauth2.googleapis.com/token"}'

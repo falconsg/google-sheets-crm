@@ -1,0 +1,33 @@
+{
+  "name": "sheets-crm-mcp",
+  "version": "1.0.0",
+  "description": "Remote MCP server on Cloudflare Workers that lets Claude search and add contacts in one Google Sheet used as a simple CRM.",
+  "author": "Falcon Software Group (falconsg.com)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build:check": "wrangler deploy --dry-run --outdir dist",
+    "check": "npm run typecheck && npm test && npm run build:check"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.4.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.37.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261214.1",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.175.0"
+  }
+}

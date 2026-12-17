@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sheets-crm-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // nodejs_compat: the MCP handler uses AsyncLocalStorage.
+  // global_fetch_strictly_public: required by workers-oauth-provider when CIMD is enabled.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+
+  // Workers Logs: keeps the per-call audit lines (console.log) searchable in the dashboard.
+  "observability": { "enabled": true },
+
+  // Storage for OAuth clients, grants and token hashes (workers-oauth-provider).
+  // Create with: npx wrangler kv namespace create OAUTH_KV   then paste the id here.
+  "kv_namespaces": [
+    { "binding": "OAUTH_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+  ],
+
+  // Per-user rate limit for tool calls: 30 calls per 60 seconds per signed-in email.
+  // namespace_id is any positive integer you choose, unique within your account.
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }
+  ],
+
+  // Non-secret settings. Secrets (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
+  // GOOGLE_SERVICE_ACCOUNT_JSON) are set with `wrangler secret put`, never here.
+  "vars": {
+    "SHEET_ID": "REPLACE_WITH_SHEET_ID",
+    "SHEET_TAB": "Contacts",
+    "ALLOWED_EMAILS": "you@example.com",
+    "ALLOWED_DOMAIN": ""
+  }
+}

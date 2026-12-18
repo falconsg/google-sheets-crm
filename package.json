@@ -1,5 +1,5 @@
 {
-  "name": "sheets-crm-mcp",
+  "name": "google-sheets-crm",
   "version": "1.0.0",
   "description": "Remote MCP server on Cloudflare Workers that lets Claude search and add contacts in one Google Sheet used as a simple CRM.",
   "author": "Falcon Software Group (falconsg.com)",

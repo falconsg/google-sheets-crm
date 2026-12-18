@@ -19,7 +19,7 @@ import {
 import type { Logger, Outcome } from '../log';
 import type { RateLimiter } from '../rate-limit';
 
-export const SERVER_NAME = 'sheets-crm-mcp';
+export const SERVER_NAME = 'google-sheets-crm';
 export const SERVER_VERSION = '1.0.0';
 export const TOOL_NAMES = ['search_contacts', 'add_contact'] as const;
 

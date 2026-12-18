@@ -1,6 +1,6 @@
-# Sheets CRM MCP server
+# Google Sheets CRM for Claude
 
-A small remote [MCP](https://modelcontextprotocol.io) server that lets Claude search and add contacts in **one Google Sheet** used as a simple CRM. It runs on Cloudflare Workers, and people sign in with their own Google account.
+A small remote [MCP](https://modelcontextprotocol.io) server that lets Claude search and add contacts in a **Google Sheets CRM**: one sheet that holds your contacts. It runs on Cloudflare Workers, and people sign in with their own Google account.
 
 Built by Falcon Software Group ([falconsg.com](https://falconsg.com)), as a public demo. All data in this repository is made up.
 
@@ -77,11 +77,11 @@ flowchart LR
 2. **Enable the Google Sheets API** for that project (APIs & Services > Library).
 3. **Create a service account and a JSON key** (IAM & Admin > Service Accounts > Create; then Keys > Add key > JSON). Give it no roles. Note: many Workspace organisations block service account key creation with an organisation policy (`iam.disableServiceAccountKeyCreation`, or its managed form `iam.managed.disableServiceAccountKeyCreation`). Organisations created since 2024 often have this on by default. A Google Cloud admin with the Organization Policy Administrator role must allow key creation for this project.
 4. **Prepare the sheet.** Create a Google Sheet, rename the tab to `Contacts` (or set `SHEET_TAB`), and import `sample-data/contacts.csv` (File > Import > Replace current sheet) or type the header row yourself. **Share the sheet** with the service account's email (`...@...iam.gserviceaccount.com`) as **Editor**.
-5. **Create the Google sign-in client.** In Google Auth Platform, set Audience to **Internal** (only people in your Workspace can sign in), add the scopes `openid`, `email`, `profile`, then create an OAuth client of type **Web application** with the authorized redirect URI `https://sheets-crm-mcp.<your-subdomain>.workers.dev/callback` (and `http://localhost:8787/callback` for local testing).
+5. **Create the Google sign-in client.** In Google Auth Platform, set Audience to **Internal** (only people in your Workspace can sign in), add the scopes `openid`, `email`, `profile`, then create an OAuth client of type **Web application** with the authorized redirect URI `https://google-sheets-crm.<your-subdomain>.workers.dev/callback` (and `http://localhost:8787/callback` for local testing).
 6. **Create the KV namespace** with `npx wrangler kv namespace create OAUTH_KV` and paste its id into `wrangler.jsonc`. Set `SHEET_ID`, `SHEET_TAB`, `ALLOWED_EMAILS` and/or `ALLOWED_DOMAIN` there too.
 7. **Set the secrets** with `npx wrangler secret put` for `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_SERVICE_ACCOUNT_JSON`. Then delete the downloaded key file.
 8. **Deploy** with `npm run deploy`.
-9. **Add the connector in Claude.** On the Connectors page choose Add custom connector and enter `https://sheets-crm-mcp.<your-subdomain>.workers.dev/mcp`. For the sign-in method choose OAuth with "Claude's OAuth client (CIMD)" or "Automatic registration (DCR)"; the server supports both. Do not pick "Your own OAuth client". On Team and Enterprise plans an Owner adds it under Organization settings > Connectors, then members click Connect.
+9. **Add the connector in Claude.** On the Connectors page choose Add custom connector and enter `https://google-sheets-crm.<your-subdomain>.workers.dev/mcp`. For the sign-in method choose OAuth with "Claude's OAuth client (CIMD)" or "Automatic registration (DCR)"; the server supports both. Do not pick "Your own OAuth client". On Team and Enterprise plans an Owner adds it under Organization settings > Connectors, then members click Connect.
 
 ## How to test
 

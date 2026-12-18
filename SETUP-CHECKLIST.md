@@ -3,7 +3,7 @@
 Everything the owner must create before the first deploy, then the exact commands, in order. Replace `<your-subdomain>` with your Cloudflare account's workers.dev subdomain (Cloudflare dashboard > Workers & Pages, shown on the right). The Worker URL is then predictable:
 
 ```
-WORKER_URL = https://sheets-crm-mcp.<your-subdomain>.workers.dev
+WORKER_URL = https://google-sheets-crm.<your-subdomain>.workers.dev
 ```
 
 ## 1. Values and resources to create
@@ -61,7 +61,7 @@ npx wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON < path/to/service-account-ke
 rm path/to/service-account-key.json
 
 # 8. Check the server answers (expect HTTP 401 with a WWW-Authenticate header)
-WORKER_URL="https://sheets-crm-mcp.<your-subdomain>.workers.dev"
+WORKER_URL="https://google-sheets-crm.<your-subdomain>.workers.dev"
 curl -i -X POST "$WORKER_URL/mcp"
 ```
 

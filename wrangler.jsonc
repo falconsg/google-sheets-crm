@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "sheets-crm-mcp",
+  "name": "google-sheets-crm",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   // nodejs_compat: the MCP handler uses AsyncLocalStorage.
